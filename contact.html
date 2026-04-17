@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contactez-nous — Mawton Rize</title>
+  <link rel="stylesheet" href="./mawton-sub.css" />
+</head>
+<body>
+  <div class="mw-sub-page">
+    <div class="mw-rv-nav" id="mw-rv-nav">
+      <button type="button" class="mw-rv-nav-btn" id="mw-rv-nav-btn" aria-expanded="false" aria-controls="mw-rv-nav-panel" aria-label="Ouvrir le menu">
+        <span class="mw-rv-nav-bar" aria-hidden="true"></span>
+        <span class="mw-rv-nav-bar" aria-hidden="true"></span>
+      </button>
+      <div class="mw-rv-nav-panel" id="mw-rv-nav-panel" role="menu" aria-label="Navigation">
+        <a href="./index.html" role="menuitem">Accueil</a>
+        <a href="./contact.html" role="menuitem" aria-current="page">Contactez-nous</a>
+        <a href="./faq.html" role="menuitem">FAQ</a>
+        <a href="./demo.html" role="menuitem">Voir la démo</a>
+      </div>
+    </div>
+    <div class="mw-rv-lab" aria-hidden="true"></div>
+    <div class="mw-rv-pills" aria-hidden="true">
+      <div class="mw-pill mw-pill--a"></div>
+      <div class="mw-pill mw-pill--b"></div>
+      <div class="mw-pill mw-pill--c"></div>
+      <div class="mw-pill mw-pill--d"></div>
+      <div class="mw-pill mw-pill--e"></div>
+      <div class="mw-pill mw-pill--f"></div>
+    </div>
+    <div class="mw-rv mw-rv--wide mw-rv--stack">
+      <div class="mw-rv-badge">
+        <span class="mw-rv-badge-dot"></span>
+        Mawton Rize
+      </div>
+      <h1 class="mw-rv-head mw-rv-head--phrase">
+        <span class="mw-rv-phrase-part">Contactez </span><span class="mw-rv-phrase-part mw-rv-line--gradient">notre équipe</span>
+      </h1>
+      <p>
+        Une question sur l’installation, la facturation ou un besoin sur mesure ? Laissez-nous un message — nous vous répondons sous 24 h ouvrées.
+      </p>
+      <form class="mw-form" action="#" method="post">
+        <label for="mw-c-name">Nom</label>
+        <input id="mw-c-name" name="name" type="text" autocomplete="name" placeholder="Votre nom" required />
+        <label for="mw-c-email">E-mail</label>
+        <input id="mw-c-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" required />
+        <label for="mw-c-msg">Message</label>
+        <textarea id="mw-c-msg" name="message" placeholder="Décrivez votre projet ou votre question…" required></textarea>
+        <button type="submit" class="mw-cta">
+          Envoyer le message
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h12M11 6l4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+      <p class="mw-rv-mail">
+        <a href="mailto:mawtonrize@gmail.com">mawtonrize@gmail.com</a>
+      </p>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var nav = document.getElementById('mw-rv-nav');
+    var btn = document.getElementById('mw-rv-nav-btn');
+    var panel = document.getElementById('mw-rv-nav-panel');
+    if (!nav || !btn || !panel) return;
+
+    function close() {
+      nav.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    function open() {
+      nav.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+    function toggle() {
+      if (nav.classList.contains('is-open')) close();
+      else open();
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggle();
+    });
+    document.addEventListener('click', function () {
+      close();
+    });
+    nav.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+  </script>
+</body>
+</html>

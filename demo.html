@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voir la démo — Mawton Rize</title>
+  <link rel="stylesheet" href="./mawton-sub.css" />
+</head>
+<body>
+  <div class="mw-sub-page">
+    <div class="mw-rv-nav" id="mw-rv-nav">
+      <button type="button" class="mw-rv-nav-btn" id="mw-rv-nav-btn" aria-expanded="false" aria-controls="mw-rv-nav-panel" aria-label="Ouvrir le menu">
+        <span class="mw-rv-nav-bar" aria-hidden="true"></span>
+        <span class="mw-rv-nav-bar" aria-hidden="true"></span>
+      </button>
+      <div class="mw-rv-nav-panel" id="mw-rv-nav-panel" role="menu" aria-label="Navigation">
+        <a href="./index.html" role="menuitem">Accueil</a>
+        <a href="./contact.html" role="menuitem">Contactez-nous</a>
+        <a href="./faq.html" role="menuitem">FAQ</a>
+        <a href="./demo.html" role="menuitem" aria-current="page">Voir la démo</a>
+      </div>
+    </div>
+    <div class="mw-rv-lab" aria-hidden="true"></div>
+    <div class="mw-rv-pills" aria-hidden="true">
+      <div class="mw-pill mw-pill--a"></div>
+      <div class="mw-pill mw-pill--b"></div>
+      <div class="mw-pill mw-pill--c"></div>
+      <div class="mw-pill mw-pill--d"></div>
+      <div class="mw-pill mw-pill--e"></div>
+      <div class="mw-pill mw-pill--f"></div>
+    </div>
+    <div class="mw-rv mw-rv--wide mw-rv--stack">
+      <div class="mw-rv-badge">
+        <span class="mw-rv-badge-dot"></span>
+        Mawton Rize
+      </div>
+      <h1 class="mw-rv-head mw-rv-head--phrase">
+        <span class="mw-rv-phrase-part">Voir la </span><span class="mw-rv-phrase-part mw-rv-line--gradient">démo en direct</span>
+      </h1>
+      <p>
+        Chaque appel peut devenir un client. Decouvrez la voix IA qui accueille vos prospects avec professionnalisme, rassure des la premiere seconde et ne laisse plus aucune opportunite filer.
+      </p>
+      <div class="mw-audio-card" id="mw-audio-card">
+        <button type="button" class="mw-audio-play" id="mw-audio-play" aria-label="Lancer la démo vocale">
+          <span class="mw-audio-icon mw-audio-icon--play" id="mw-icon-play" aria-hidden="true"></span>
+          <span class="mw-audio-icon mw-audio-icon--pause" id="mw-icon-pause" aria-hidden="true"></span>
+        </button>
+        <div class="mw-wave" id="mw-wave" aria-hidden="true">
+          <span style="--h: 24px; --d: 0ms;"></span>
+          <span style="--h: 38px; --d: 120ms;"></span>
+          <span style="--h: 14px; --d: 220ms;"></span>
+          <span style="--h: 32px; --d: 180ms;"></span>
+          <span style="--h: 18px; --d: 60ms;"></span>
+          <span style="--h: 40px; --d: 300ms;"></span>
+          <span style="--h: 22px; --d: 90ms;"></span>
+          <span style="--h: 12px; --d: 210ms;"></span>
+          <span style="--h: 30px; --d: 140ms;"></span>
+          <span style="--h: 16px; --d: 250ms;"></span>
+          <span style="--h: 36px; --d: 110ms;"></span>
+          <span style="--h: 20px; --d: 190ms;"></span>
+          <span style="--h: 34px; --d: 260ms;"></span>
+          <span style="--h: 16px; --d: 70ms;"></span>
+          <span style="--h: 28px; --d: 230ms;"></span>
+          <span style="--h: 10px; --d: 320ms;"></span>
+          <span style="--h: 26px; --d: 150ms;"></span>
+          <span style="--h: 18px; --d: 280ms;"></span>
+          <span style="--h: 30px; --d: 130ms;"></span>
+          <span style="--h: 14px; --d: 170ms;"></span>
+        </div>
+        <audio id="mw-audio" preload="metadata">
+          <source src="/de%CC%81mo-vocale.mp3" type="audio/mpeg">
+          <source src="/démo-vocale.mp3" type="audio/mpeg">
+          Votre navigateur ne supporte pas l'audio HTML5.
+        </audio>
+      </div>
+      <p class="mw-audio-hint">
+        Lancez l'ecoute et imaginez cette qualite d'accueil sur votre propre ligne.
+      </p>
+      <div class="mw-rv-stats">
+        <div><div class="mw-rv-n">24/7</div><div class="mw-rv-l">Disponibilite</div></div>
+        <div><div class="mw-rv-n">0 appel</div><div class="mw-rv-l">Perdu</div></div>
+        <div><div class="mw-rv-n">+RDV</div><div class="mw-rv-l">Prospects</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var nav = document.getElementById('mw-rv-nav');
+    var btn = document.getElementById('mw-rv-nav-btn');
+    var panel = document.getElementById('mw-rv-nav-panel');
+    var audio = document.getElementById('mw-audio');
+    var audioBtn = document.getElementById('mw-audio-play');
+    var audioCard = document.getElementById('mw-audio-card');
+    var playIcon = document.getElementById('mw-icon-play');
+    var pauseIcon = document.getElementById('mw-icon-pause');
+    if (!nav || !btn || !panel) return;
+
+    function close() {
+      nav.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    function open() {
+      nav.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+    function toggle() {
+      if (nav.classList.contains('is-open')) close();
+      else open();
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggle();
+    });
+    document.addEventListener('click', function () {
+      close();
+    });
+    nav.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+
+    if (!audio || !audioBtn || !audioCard || !playIcon || !pauseIcon) return;
+
+    function setPlayingState(isPlaying) {
+      audioCard.classList.toggle('is-playing', isPlaying);
+      playIcon.style.display = isPlaying ? 'none' : 'block';
+      pauseIcon.style.display = isPlaying ? 'block' : 'none';
+      audioBtn.setAttribute('aria-label', isPlaying ? 'Mettre en pause la démo vocale' : 'Lancer la démo vocale');
+    }
+
+    audioBtn.addEventListener('click', function () {
+      if (audio.paused) {
+        var maybePromise = audio.play();
+        if (maybePromise && typeof maybePromise.catch === 'function') {
+          maybePromise.catch(function () {
+            setPlayingState(false);
+          });
+        }
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener('play', function () {
+      setPlayingState(true);
+    });
+    audio.addEventListener('pause', function () {
+      setPlayingState(false);
+    });
+    audio.addEventListener('ended', function () {
+      setPlayingState(false);
+      audio.currentTime = 0;
+    });
+  })();
+  </script>
+</body>
+</html>

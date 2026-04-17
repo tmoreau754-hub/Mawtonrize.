@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Mawton Rize</title>
+  <link rel="stylesheet" href="./mawton-sub.css" />
+</head>
+<body>
+  <div class="mw-sub-page">
+    <div class="mw-rv-nav" id="mw-rv-nav">
+      <button type="button" class="mw-rv-nav-btn" id="mw-rv-nav-btn" aria-expanded="false" aria-controls="mw-rv-nav-panel" aria-label="Ouvrir le menu">
+        <span class="mw-rv-nav-bar" aria-hidden="true"></span>
+        <span class="mw-rv-nav-bar" aria-hidden="true"></span>
+      </button>
+      <div class="mw-rv-nav-panel" id="mw-rv-nav-panel" role="menu" aria-label="Navigation">
+        <a href="./index.html" role="menuitem">Accueil</a>
+        <a href="./contact.html" role="menuitem">Contactez-nous</a>
+        <a href="./faq.html" role="menuitem" aria-current="page">FAQ</a>
+        <a href="./demo.html" role="menuitem">Voir la démo</a>
+      </div>
+    </div>
+    <div class="mw-rv-lab" aria-hidden="true"></div>
+    <div class="mw-rv-pills" aria-hidden="true">
+      <div class="mw-pill mw-pill--a"></div>
+      <div class="mw-pill mw-pill--b"></div>
+      <div class="mw-pill mw-pill--c"></div>
+      <div class="mw-pill mw-pill--d"></div>
+      <div class="mw-pill mw-pill--e"></div>
+      <div class="mw-pill mw-pill--f"></div>
+    </div>
+    <div class="mw-rv mw-rv--wide mw-rv--stack">
+      <div class="mw-rv-badge">
+        <span class="mw-rv-badge-dot"></span>
+        Mawton Rize
+      </div>
+      <h1 class="mw-rv-head mw-rv-head--phrase">
+        <span class="mw-rv-phrase-part">Questions </span><span class="mw-rv-phrase-part mw-rv-line--gradient">fréquentes</span>
+      </h1>
+      <p>
+        Tout ce qu’il faut savoir avant de confier votre accueil téléphonique à une réceptionniste IA — en quelques réponses claires.
+      </p>
+      <div class="mw-faq-list">
+        <div class="mw-faq-item">
+          <p class="mw-faq-q">Combien de temps faut-il pour être opérationnel ?</p>
+          <p class="mw-faq-a">Il faut compter deux temps distincts. D’abord une <strong>phase d’élaboration</strong> : nous définissons avec vous le ton, les scénarios d’accueil, les transferts et les messages clés, jusqu’à un script qui vous ressemble. Ensuite vient la <strong>livraison</strong> : branchement de votre numéro ou du renvoi d’appel, réglages techniques et tests — puis mise en ligne quand tout est validé de votre côté. Le délai total dépend de la complexité de votre accueil, mais vous gardez le contrôle à chaque étape.</p>
+        </div>
+        <div class="mw-faq-item">
+          <p class="mw-faq-q">Mes données et les conversations sont-elles protégées ?</p>
+          <p class="mw-faq-a">Oui. Les échanges sont chiffrés en transit, l’accès est restreint, et vous gardez la maîtrise de la conservation et de la suppression des enregistrements selon votre politique interne et le RGPD.</p>
+        </div>
+        <div class="mw-faq-item">
+          <p class="mw-faq-q">Puis-je personnaliser le ton et les réponses ?</p>
+          <p class="mw-faq-a">Absolument : accueil, horaires, prise de rendez-vous, transfert vers un humain, messages vocaux — tout est configurable. Vous pouvez faire évoluer le script à tout moment sans redéploiement technique.</p>
+        </div>
+        <div class="mw-faq-item">
+          <p class="mw-faq-q">Que se passe-t-il si l’appelant veut parler à quelqu’un ?</p>
+          <p class="mw-faq-a">L’IA détecte la demande et transfère vers les numéros que vous avez définis (accueil, astreinte, mobile). Si personne ne répond, elle peut laisser un message structuré pour un rappel rapide.</p>
+        </div>
+      </div>
+      <a href="./contact.html" class="mw-cta">
+        Une autre question ?
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h12M11 6l4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <div class="mw-rv-stats">
+        <div><div class="mw-rv-n">24/7</div><div class="mw-rv-l">Disponibilité</div></div>
+        <div><div class="mw-rv-n">RGPD</div><div class="mw-rv-l">Conformité</div></div>
+        <div><div class="mw-rv-n">∞</div><div class="mw-rv-l">Personnalisation</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var nav = document.getElementById('mw-rv-nav');
+    var btn = document.getElementById('mw-rv-nav-btn');
+    var panel = document.getElementById('mw-rv-nav-panel');
+    if (!nav || !btn || !panel) return;
+
+    function close() {
+      nav.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    function open() {
+      nav.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+    function toggle() {
+      if (nav.classList.contains('is-open')) close();
+      else open();
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggle();
+    });
+    document.addEventListener('click', function () {
+      close();
+    });
+    nav.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+  </script>
+</body>
+</html>
